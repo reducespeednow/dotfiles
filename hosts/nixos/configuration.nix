@@ -43,16 +43,15 @@
         options = "--delete-older-than 14d";
       };
       nix.settings.auto-optimise-store = true;
+      nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
     }
 
     # ── Unfree packages ──────────────────────────────────────────
     {
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "spotify"
-          "discord"
-        ];
+      nixpkgs.config.allowUnfree = true;
     }
 
     # ── User ─────────────────────────────────────────────────────
@@ -63,6 +62,7 @@
           "wheel"
           "networkmanager"
           "docker"
+          "nordvpn"
         ];
         shell = pkgs.fish;
       };
@@ -91,6 +91,7 @@
       environment.systemPackages = with pkgs; [
         networkmanagerapplet
       ];
+      services.nordvpn.enable = true;
     }
 
     # ── Audio ────────────────────────────────────────────────────
@@ -259,6 +260,7 @@
     # ── Docker / containers ──────────────────────────────────────
     {
       virtualisation.docker.enable = true;
+      services.tailscale.enable = true;
     }
 
     # ── Apps ─────────────────────────────────────────────────────
@@ -268,6 +270,12 @@
         mpv
         spotify
         discord
+        obsidian
+        claude-code
+        anki
+        rclone
+        kdePackages.kdenlive
+        nordvpn
       ];
     }
   ];

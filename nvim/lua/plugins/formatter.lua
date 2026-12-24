@@ -15,7 +15,7 @@ return {
 			htmldjango = { "prettier" },
 			liquid = { "prettier" },
 			lua = { "stylua" },
-			python = { "black" },
+			python = { "ruff" },
 			haskell = { "ormolu" },
 			java = { "google-java-format" },
 			rust = { "rustfmt" },

@@ -17,16 +17,8 @@
       networking.hostName = "charlie";
       time.timeZone = "Europe/London";
       system.stateVersion = "26.05";
-    }
-
-    # ── Boot ─────────────────────────────────────────────────────
-    {
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
-    }
-
-    # ── Swap ─────────────────────────────────────────────────────
-    {
       swapDevices = [
         {
           device = "/dev/disk/by-partuuid/5e6f8da9-1c22-4512-b67a-cc7c4578fbb8";
@@ -47,11 +39,6 @@
         "nix-command"
         "flakes"
       ];
-    }
-
-    # ── Unfree packages ──────────────────────────────────────────
-    {
-      nixpkgs.config.allowUnfree = true;
     }
 
     # ── User ─────────────────────────────────────────────────────
@@ -84,10 +71,9 @@
       ];
     }
 
-    # ── Networking (wifi + VPN) ──────────────────────────────────
+    # ── Networking ───────────────────────────────────────────────
     {
       networking.networkmanager.enable = true;
-      networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
       environment.systemPackages = with pkgs; [
         networkmanagerapplet
       ];
@@ -104,16 +90,12 @@
         pavucontrol
         playerctl
       ];
-    }
-
-    # ── Bluetooth ────────────────────────────────────────────────
-    {
       hardware.bluetooth.enable = true;
       hardware.bluetooth.powerOnBoot = true;
       services.blueman.enable = true;
     }
 
-    # ── Power: battery levels, low-battery notifications, profiles
+    # ── Power ────────────────────────────────────────────────────
     {
       services.upower = {
         enable = true;
@@ -137,7 +119,7 @@
       ];
     }
 
-    # ── Framework hardware: firmware updates + fingerprint reader
+    # ── Framework hardware ───────────────────────────────────────
     {
       services.fwupd.enable = true;
       services.fprintd.enable = true;
@@ -154,7 +136,7 @@
       ];
     }
 
-    # ── Keyboard languages (US, Russian, Persian, Japanese) ──────
+    # ── Keyboard languages ───────────────────────────────────────
     {
       i18n.inputMethod = {
         enable = true;
@@ -181,7 +163,7 @@
       };
     }
 
-    # ── Desktop: niri + bar, notifications, wallpaper, launcher ──
+    # ── Desktop ────────────────────────────────────────────────
     {
       programs.niri.enable = true;
       security.soteria.enable = true; # polkit auth prompts
@@ -193,51 +175,50 @@
         wpaperd
         fuzzel
         wl-clipboard
+        cliphist
         brightnessctl
         wlsunset
-      ];
-    }
-
-    # ── Lock screen + idle ───────────────────────────────────────
-    {
-      security.pam.services.swaylock = { };
-      environment.systemPackages = with pkgs; [
         swaylock
         swayidle
-      ];
-    }
-
-    # ── Screen recording ─────────────────────────────────────────
-    {
-      environment.systemPackages = with pkgs; [
         wf-recorder
         slurp
       ];
+      security.pam.services.swaylock = { };
     }
 
     # ── Terminal + CLI tools ─────────────────────────────────────
     {
       programs.yazi.enable = true;
       programs.zoxide.enable = true;
-      environment.localBinInPath = true;
+      programs.direnv.enable = true;
+      programs.git = {
+        enable = true;
+        config = {
+          merge.conflictStyle = "zdiff3";
+          diff.context = 1;
+        };
+      };
+      programs.fzf.keybindings = true;
       environment.systemPackages = with pkgs; [
         alacritty
         tmux
-        git
         curl
         wget
         zip
         unzip
-        tree
         ripgrep
-        fd
         fzf
         psmisc
         fastfetch
+        jq
+        bat
+        eza
+        htop
+        dust
       ];
     }
 
-    # ── Editor + dev tooling (neovim, LSPs, formatters) ──────────
+    # ── Editor + dev tooling ─────────────────────────────────────
     {
       programs.neovim = {
         enable = true;
@@ -253,11 +234,13 @@
         nixfmt
         stylua
         prettier
-        black
+        basedpyright
+        ruff
+        clang-tools
       ];
     }
 
-    # ── Docker / containers ──────────────────────────────────────
+    # ── Docker ───────────────────────────────────────────────────
     {
       virtualisation.docker.enable = true;
       services.tailscale.enable = true;
@@ -265,6 +248,7 @@
 
     # ── Apps ─────────────────────────────────────────────────────
     {
+      nixpkgs.config.allowUnfree = true;
       environment.systemPackages = with pkgs; [
         brave
         mpv

@@ -55,6 +55,7 @@ spawn-at-startup "swayidle" "-w" \
     "before-sleep" "swaylock -f" \
     "lock" "swaylock -f"
 spawn-at-startup "input-remapper-control" "--command" "autoload"
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 
 hotkey-overlay {
     skip-at-startup
@@ -89,6 +90,7 @@ binds {
     Mod+B hotkey-overlay-title="Open Browser" { spawn "brave"; }
     Mod+Shift+L hotkey-overlay-title="Lock Screen" { spawn "swaylock"; }
     Mod+Shift+N { spawn "swaync-client" "-t"; }
+    Mod+Shift+C hotkey-overlay-title="Clipboard History" { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
 
     Mod+C repeat=false { close-window; }
     Mod+M repeat=false { quit; }

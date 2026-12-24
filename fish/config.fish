@@ -19,4 +19,7 @@ if status is-interactive
     abbr gd "git diff"
     abbr gp "git push"
     abbr gcmsg "git commit -m"
+    abbr cat "bat"
+    abbr ls "eza"
+    abbr ll "eza -al --git"
 end

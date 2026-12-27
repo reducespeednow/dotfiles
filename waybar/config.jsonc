@@ -4,8 +4,14 @@
   "height": 24,
   "modules-left": ["niri/workspaces", "tray", "mpris"],
   "modules-center": ["clock"],
-  "modules-right": ["backlight", "pulseaudio", "battery", "power-profiles-daemon"],
+  "modules-right": ["custom/tailscale", "backlight", "pulseaudio", "battery", "power-profiles-daemon"],
   "backlight": { "format": "bri {percent}%" },
+  "custom/tailscale": {
+    "exec": "tailscale status --json | jq -r 'if .BackendState == \"Running\" then \"ts on\" else \"ts off\" end'",
+    "interval": 10,
+    "tooltip": false,
+    "on-click": "if tailscale status >/dev/null 2>&1; then tailscale down; else tailscale up; fi"
+  },
   "clock": { "format": "{:%a %d %b  %H:%M}" },
   "pulseaudio": {
       "format": "vol {volume}%",

@@ -59,7 +59,7 @@
     # ── Dotfiles: symlink ~/.config/<app> -> ~/dotfiles/<app> ────
     {
       systemd.user.tmpfiles.users.sara.rules = map (d: "L+ %h/.config/${d} - - - - %h/dotfiles/${d}") [
-        "alacritty"
+        "kitty"
         "niri"
         "fish"
         "nvim"
@@ -68,6 +68,7 @@
         "wpaperd"
         "swaync"
         "fuzzel"
+        "fastfetch"
       ];
     }
 
@@ -200,7 +201,7 @@
       };
       programs.fzf.keybindings = true;
       environment.systemPackages = with pkgs; [
-        alacritty
+        kitty
         tmux
         curl
         wget

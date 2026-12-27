@@ -7,7 +7,7 @@ NixOS setup [niri](https://github.com/YaLTeR/niri) compositor
 | `hosts/nixos/configuration.nix`                                              | the system: packages, services, users, and the `~/.config` symlinks             |
 | `hosts/nixos/theme.nix`                                                      | one colour palette + font, written out as a theme file per app in `/etc/theme/` |
 | `hosts/nixos/hardware-configuration.nix`                                     | generated for this machine (disks, kernel modules)                              |
-| `alacritty` `fish` `fuzzel` `niri` `nvim` `swaync` `tmux` `waybar` `wpaperd` | app configs, each symlinked to `~/.config/<name>`                               |
+| `fish` `fuzzel` `kitty` `niri` `nvim` `swaync` `tmux` `waybar` `wpaperd` | app configs, each symlinked to `~/.config/<name>`                               |
 
 ## install
 

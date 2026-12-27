@@ -57,6 +57,10 @@
   animation: blink 1s steps(2) infinite;
 }
 
+#custom-tailscale {
+  margin: 0 6px;
+}
+
 @keyframes blink {
   to {
     color: #1e1e2e;

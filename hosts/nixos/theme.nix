@@ -126,43 +126,43 @@ in
       }
     '';
 
-    # ── alacritty ──
-    "theme/alacritty.toml".text = ''
-      [font]
-      normal = { family = "${font.mono}" }
-      size = ${toString font.termSize}.0
+    # ── kitty ──
+    "theme/kitty.conf".text = ''
+      font_family ${font.mono}
+      font_size   ${toString font.termSize}.0
 
-      [colors.primary]
-      background = "#${c.bg}"
-      foreground = "#${c.fg}"
+      background           #${c.bg}
+      foreground           #${c.fg}
+      cursor               #${c.accent}
+      cursor_text_color    #${c.bgDark}
+      selection_background #${c.accent}
+      selection_foreground #${c.bgDark}
+      url_color            #${p.lavender}
 
-      [colors.cursor]
-      text   = "#${c.bgDark}"
-      cursor = "#${c.accent}"
+      active_border_color     #${c.accent}
+      inactive_border_color   #${c.dim}
+      active_tab_background   #${c.accent}
+      active_tab_foreground   #${c.bgDark}
+      inactive_tab_background #${c.panel}
+      inactive_tab_foreground #${c.subtle}
+      tab_bar_background      #${c.bgDark}
 
-      [colors.selection]
-      text       = "#${c.bgDark}"
-      background = "#${c.accent}"
-
-      [colors.normal]
-      black   = "#${p.surface1}"
-      red     = "#${p.red}"
-      green   = "#${p.green}"
-      yellow  = "#${p.yellow}"
-      blue    = "#${p.blue}"
-      magenta = "#${p.pink}"
-      cyan    = "#${p.teal}"
-      white   = "#${p.subtext1}"
-
-      [colors.bright]
-      black   = "#${p.surface2}"
-      red     = "#${p.red}"
-      green   = "#${p.green}"
-      yellow  = "#${p.yellow}"
-      blue    = "#${p.blue}"
-      magenta = "#${p.hotpink}"
-      cyan    = "#${p.teal}"
-      white   = "#${p.subtext0}"
+      color0  #${p.surface1}
+      color1  #${p.red}
+      color2  #${p.green}
+      color3  #${p.yellow}
+      color4  #${p.blue}
+      color5  #${p.pink}
+      color6  #${p.teal}
+      color7  #${p.subtext1}
+      color8  #${p.surface2}
+      color9  #${p.red}
+      color10 #${p.green}
+      color11 #${p.yellow}
+      color12 #${p.blue}
+      color13 #${p.hotpink}
+      color14 #${p.teal}
+      color15 #${p.subtext0}
     '';
 
     # ── fuzzel ──

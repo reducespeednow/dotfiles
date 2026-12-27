@@ -2,8 +2,6 @@ source /etc/theme/colors.fish
 
 set -gx VISUAL nvim
 
-test -f ~/local-ai/shell/ai.fish; and source ~/local-ai/shell/ai.fish
-
 if status is-interactive
     set -g fish_greeting
     fish_vi_key_bindings
@@ -17,7 +15,7 @@ if status is-interactive
     abbr gaa "git add ."
     abbr ga "git add"
     abbr gd "git diff"
-    abbr gp "git push"
+    abbr gps "git push"
     abbr gcmsg "git commit -m"
     abbr cat "bat"
     abbr ls "eza"

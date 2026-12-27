@@ -1,8 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  # ── Palette: Catppuccin Mocha + your pink extras ──────────────────
-  # Hex without '#'. To retheme, change these (and/or the roles below).
+  # ── Palette: Catppuccin Mocha ────────────────────────────────────
   p = {
     crust = "11111b";
     mantle = "181825";
@@ -29,7 +28,7 @@ let
     lavender = "b4befe";
   };
 
-  # ── Roles: what the apps actually reference ──────────────────────
+  # ── Roles ────────────────────────────────────────────────────────
   c = {
     accent = p.pink; # main highlight: active workspace, borders, cursor
     accent2 = p.hotpink; # secondary highlight: gradients, matches, keywords
@@ -47,10 +46,11 @@ let
     bad = p.red;
   };
 
-  font = {
+  font = rec {
     mono = "CaskaydiaCove Nerd Font";
     cjk = "Noto Sans CJK SC";
-    termSize = 11;
+    size = 9;
+    px = size * 4 / 3;
   };
 
   hexByte = h: i: lib.fromHexString (builtins.substring i 2 h);
@@ -61,8 +61,8 @@ let
       2
       4
     ];
-  # ──────────────────────────────────────────────────────────────────
 in
+
 {
   fonts.packages = with pkgs; [
     nerd-fonts.caskaydia-cove
@@ -80,6 +80,23 @@ in
     ];
   };
 
+  # ── GTK apps (pavucontrol, blueman, network settings, ...) ──
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        font-name = "${font.mono} ${toString font.size}";
+        document-font-name = "${font.mono} ${toString font.size}";
+        monospace-font-name = "${font.mono} ${toString font.size}";
+      };
+    }
+  ];
+
+  # ── fcitx5 candidate window ──
+  i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection = {
+    Font = "${font.mono} ${toString font.size}";
+    MenuFont = "${font.mono} ${toString font.size}";
+  };
+
   environment.etc = {
 
     # ── waybar (GTK3): @define-color names ──
@@ -91,7 +108,10 @@ in
       @define-color subtle  #${c.subtle};
       @define-color accent  #${c.accent};
 
-      * { font-family: "${font.mono}", "${font.cjk}"; }
+      * {
+        font-family: "${font.mono}", "${font.cjk}";
+        font-size: ${toString font.px}px;
+      }
     '';
 
     # ── swaync (GTK4): CSS variables ──
@@ -111,6 +131,8 @@ in
         --text-color: #${c.fg};
         --text-color-disabled: #${c.muted};
         --bg-selected: #${c.accent};
+        --font-size-body: ${toString font.px}px;
+        --font-size-summary: ${toString font.px}px;
       }
 
       * { font-family: "${font.mono}", "${font.cjk}", sans-serif; }
@@ -129,7 +151,7 @@ in
     # ── kitty ──
     "theme/kitty.conf".text = ''
       font_family ${font.mono}
-      font_size   ${toString font.termSize}.0
+      font_size   ${toString font.size}.0
 
       background           #${c.bg}
       foreground           #${c.fg}
@@ -168,7 +190,8 @@ in
     # ── fuzzel ──
     "theme/fuzzel.ini".text = ''
       [main]
-      font=${font.mono}:size=12
+      font=${font.mono}:size=${toString font.size}
+      dpi-aware=no
 
       [colors]
       background=${c.bg}f2

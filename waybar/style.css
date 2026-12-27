@@ -1,7 +1,6 @@
 @import url("file:///etc/theme/waybar.css");
 
 * {
-  font-size: 12px;
   border: none;
   min-height: 0;
   padding: 0;
